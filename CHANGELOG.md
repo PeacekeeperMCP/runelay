@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.2.6
+
+### Tool annotations
+
+- The memory and skill write tools now declare MCP tool annotations. `write_memory`, `import_memory`, `update_memory` and `create_folder` are marked as non-destructive writes, since every memory change keeps the previous version. `write_skill` and `write_skill_file` are marked as destructive, since they overwrite a skill without keeping a version. Without annotations, MCP clients have to treat every write tool as destructive.
+
 ## v1.2.5
 
 ### Simplified Chinese

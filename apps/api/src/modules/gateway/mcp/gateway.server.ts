@@ -46,6 +46,8 @@ const READ_ONLY = { readOnlyHint: true, openWorldHint: false } as const;
 
 const DESTRUCTIVE = { readOnlyHint: false, destructiveHint: true, openWorldHint: false } as const;
 
+const WRITE = { readOnlyHint: false, destructiveHint: false, openWorldHint: false } as const;
+
 export const createGatewayServer = (caller: GatewayCaller) => {
   const { organizationId, viewerId } = caller;
   const codeMode = env.RUNELAY_ENABLE_EXECUTE;
@@ -177,6 +179,7 @@ export const createGatewayServer = (caller: GatewayCaller) => {
     {
       description: TOOL_DESCRIPTIONS.writeMemory,
       inputSchema: memoryWriteSchema.shape,
+      annotations: WRITE,
     },
     (input) =>
       track(RESERVED_SOURCES.memories, input.slug, async () =>
@@ -195,6 +198,7 @@ export const createGatewayServer = (caller: GatewayCaller) => {
     {
       description: TOOL_DESCRIPTIONS.importMemory,
       inputSchema: memoryImportToolSchema.shape,
+      annotations: WRITE,
     },
     async (input) => toToolResponse(await methods.import_memory(input)),
   );
@@ -218,7 +222,7 @@ export const createGatewayServer = (caller: GatewayCaller) => {
 
   server.registerTool(
     "write_skill",
-    { description: TOOL_DESCRIPTIONS.writeSkill, inputSchema: skillWriteSchema.shape },
+    { description: TOOL_DESCRIPTIONS.writeSkill, inputSchema: skillWriteSchema.shape, annotations: DESTRUCTIVE },
     (input) =>
       track(RESERVED_SOURCES.skills, input.slug, async () =>
         toToolResponse(
@@ -234,6 +238,7 @@ export const createGatewayServer = (caller: GatewayCaller) => {
     {
       description: TOOL_DESCRIPTIONS.writeSkillFile,
       inputSchema: { slug: skillSlugSchema, ...skillFileSchema.shape },
+      annotations: DESTRUCTIVE,
     },
     ({ slug, ...file }) =>
       track(RESERVED_SOURCES.skills, slug, () =>
@@ -249,7 +254,7 @@ export const createGatewayServer = (caller: GatewayCaller) => {
 
   server.registerTool(
     "update_memory",
-    { description: TOOL_DESCRIPTIONS.updateMemory, inputSchema: memoryUpdateToolSchema.shape },
+    { description: TOOL_DESCRIPTIONS.updateMemory, inputSchema: memoryUpdateToolSchema.shape, annotations: WRITE },
     async (input) => toToolResponse(await methods.update_memory(input)),
   );
 
@@ -277,7 +282,7 @@ export const createGatewayServer = (caller: GatewayCaller) => {
 
   server.registerTool(
     "create_folder",
-    { description: TOOL_DESCRIPTIONS.createFolder, inputSchema: memoryFolderToolSchema.shape },
+    { description: TOOL_DESCRIPTIONS.createFolder, inputSchema: memoryFolderToolSchema.shape, annotations: WRITE },
     async (input) => toToolResponse(await methods.create_folder(input)),
   );
 
