@@ -11,7 +11,6 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AppRouteImport } from './routes/_app'
-import { Route as InviteRouteImport } from './routes/invite'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as AppActivityRouteImport } from './routes/_app/activity'
 import { Route as AppApiKeysRouteImport } from './routes/_app/api-keys'
@@ -27,8 +26,6 @@ import { Route as AppApprovalsIdRouteImport } from './routes/_app/approvals/$id'
 import { Route as AppConnectorsIndexRouteImport } from './routes/_app/connectors/index'
 import { Route as AppConnectorsNameRouteImport } from './routes/_app/connectors/$name'
 import { Route as AppConnectorsReconnectRouteImport } from './routes/_app/connectors/reconnect'
-import { Route as AppMembersIndexRouteImport } from './routes/_app/members/index'
-import { Route as AppMembersRolesRouteImport } from './routes/_app/members/roles'
 import { Route as AppMemoryIndexRouteImport } from './routes/_app/memory/index'
 import { Route as AppMemorySlugRouteImport } from './routes/_app/memory/$slug'
 import { Route as AppSettingsIndexRouteImport } from './routes/_app/settings/index'
@@ -48,11 +45,6 @@ const IndexRoute = IndexRouteImport.update({
 } as any)
 const AppRoute = AppRouteImport.update({
   id: '/_app',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const InviteRoute = InviteRouteImport.update({
-  id: '/invite',
-  path: '/invite',
   getParentRoute: () => rootRouteImport,
 } as any)
 const LoginRoute = LoginRouteImport.update({
@@ -130,16 +122,6 @@ const AppConnectorsReconnectRoute = AppConnectorsReconnectRouteImport.update({
   path: '/connectors/reconnect',
   getParentRoute: () => AppRoute,
 } as any)
-const AppMembersIndexRoute = AppMembersIndexRouteImport.update({
-  id: '/members/',
-  path: '/members/',
-  getParentRoute: () => AppRoute,
-} as any)
-const AppMembersRolesRoute = AppMembersRolesRouteImport.update({
-  id: '/members/roles',
-  path: '/members/roles',
-  getParentRoute: () => AppRoute,
-} as any)
 const AppMemoryIndexRoute = AppMemoryIndexRouteImport.update({
   id: '/memory/',
   path: '/memory/',
@@ -198,7 +180,6 @@ const AppSkillsSlugRoute = AppSkillsSlugRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
-  '/invite': typeof InviteRoute
   '/login': typeof LoginRoute
   '/activity': typeof AppActivityRoute
   '/api-keys': typeof AppApiKeysRoute
@@ -212,7 +193,6 @@ export interface FileRoutesByFullPath {
   '/approvals/$id': typeof AppApprovalsIdRoute
   '/connectors/$name': typeof AppConnectorsNameRoute
   '/connectors/reconnect': typeof AppConnectorsReconnectRoute
-  '/members/roles': typeof AppMembersRolesRoute
   '/memory/$slug': typeof AppMemorySlugRoute
   '/settings/about': typeof AppSettingsAboutRoute
   '/settings/organization': typeof AppSettingsOrganizationRoute
@@ -223,14 +203,12 @@ export interface FileRoutesByFullPath {
   '/skills/$slug': typeof AppSkillsSlugRoute
   '/approvals/': typeof AppApprovalsIndexRoute
   '/connectors/': typeof AppConnectorsIndexRoute
-  '/members/': typeof AppMembersIndexRoute
   '/memory/': typeof AppMemoryIndexRoute
   '/settings/': typeof AppSettingsIndexRoute
   '/skills/': typeof AppSkillsIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
-  '/invite': typeof InviteRoute
   '/login': typeof LoginRoute
   '/activity': typeof AppActivityRoute
   '/api-keys': typeof AppApiKeysRoute
@@ -243,7 +221,6 @@ export interface FileRoutesByTo {
   '/approvals/$id': typeof AppApprovalsIdRoute
   '/connectors/$name': typeof AppConnectorsNameRoute
   '/connectors/reconnect': typeof AppConnectorsReconnectRoute
-  '/members/roles': typeof AppMembersRolesRoute
   '/memory/$slug': typeof AppMemorySlugRoute
   '/settings/about': typeof AppSettingsAboutRoute
   '/settings/organization': typeof AppSettingsOrganizationRoute
@@ -254,7 +231,6 @@ export interface FileRoutesByTo {
   '/skills/$slug': typeof AppSkillsSlugRoute
   '/approvals': typeof AppApprovalsIndexRoute
   '/connectors': typeof AppConnectorsIndexRoute
-  '/members': typeof AppMembersIndexRoute
   '/memory': typeof AppMemoryIndexRoute
   '/settings': typeof AppSettingsIndexRoute
   '/skills': typeof AppSkillsIndexRoute
@@ -263,7 +239,6 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/_app': typeof AppRouteWithChildren
-  '/invite': typeof InviteRoute
   '/login': typeof LoginRoute
   '/_app/activity': typeof AppActivityRoute
   '/_app/api-keys': typeof AppApiKeysRoute
@@ -277,7 +252,6 @@ export interface FileRoutesById {
   '/_app/approvals/$id': typeof AppApprovalsIdRoute
   '/_app/connectors/$name': typeof AppConnectorsNameRoute
   '/_app/connectors/reconnect': typeof AppConnectorsReconnectRoute
-  '/_app/members/roles': typeof AppMembersRolesRoute
   '/_app/memory/$slug': typeof AppMemorySlugRoute
   '/_app/settings/about': typeof AppSettingsAboutRoute
   '/_app/settings/organization': typeof AppSettingsOrganizationRoute
@@ -288,7 +262,6 @@ export interface FileRoutesById {
   '/_app/skills/$slug': typeof AppSkillsSlugRoute
   '/_app/approvals/': typeof AppApprovalsIndexRoute
   '/_app/connectors/': typeof AppConnectorsIndexRoute
-  '/_app/members/': typeof AppMembersIndexRoute
   '/_app/memory/': typeof AppMemoryIndexRoute
   '/_app/settings/': typeof AppSettingsIndexRoute
   '/_app/skills/': typeof AppSkillsIndexRoute
@@ -297,7 +270,6 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
-    | '/invite'
     | '/login'
     | '/activity'
     | '/api-keys'
@@ -311,7 +283,6 @@ export interface FileRouteTypes {
     | '/approvals/$id'
     | '/connectors/$name'
     | '/connectors/reconnect'
-    | '/members/roles'
     | '/memory/$slug'
     | '/settings/about'
     | '/settings/organization'
@@ -322,14 +293,12 @@ export interface FileRouteTypes {
     | '/skills/$slug'
     | '/approvals/'
     | '/connectors/'
-    | '/members/'
     | '/memory/'
     | '/settings/'
     | '/skills/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
-    | '/invite'
     | '/login'
     | '/activity'
     | '/api-keys'
@@ -342,7 +311,6 @@ export interface FileRouteTypes {
     | '/approvals/$id'
     | '/connectors/$name'
     | '/connectors/reconnect'
-    | '/members/roles'
     | '/memory/$slug'
     | '/settings/about'
     | '/settings/organization'
@@ -353,7 +321,6 @@ export interface FileRouteTypes {
     | '/skills/$slug'
     | '/approvals'
     | '/connectors'
-    | '/members'
     | '/memory'
     | '/settings'
     | '/skills'
@@ -361,7 +328,6 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/_app'
-    | '/invite'
     | '/login'
     | '/_app/activity'
     | '/_app/api-keys'
@@ -375,7 +341,6 @@ export interface FileRouteTypes {
     | '/_app/approvals/$id'
     | '/_app/connectors/$name'
     | '/_app/connectors/reconnect'
-    | '/_app/members/roles'
     | '/_app/memory/$slug'
     | '/_app/settings/about'
     | '/_app/settings/organization'
@@ -386,7 +351,6 @@ export interface FileRouteTypes {
     | '/_app/skills/$slug'
     | '/_app/approvals/'
     | '/_app/connectors/'
-    | '/_app/members/'
     | '/_app/memory/'
     | '/_app/settings/'
     | '/_app/skills/'
@@ -395,7 +359,6 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AppRoute: typeof AppRouteWithChildren
-  InviteRoute: typeof InviteRoute
   LoginRoute: typeof LoginRoute
   CliAuthorizeRoute: typeof CliAuthorizeRoute
   SourcesNameRoute: typeof SourcesNameRoute
@@ -416,13 +379,6 @@ declare module '@tanstack/react-router' {
       path: ''
       fullPath: '/'
       preLoaderRoute: typeof AppRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/invite': {
-      id: '/invite'
-      path: '/invite'
-      fullPath: '/invite'
-      preLoaderRoute: typeof InviteRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/login': {
@@ -528,20 +484,6 @@ declare module '@tanstack/react-router' {
       path: '/connectors/reconnect'
       fullPath: '/connectors/reconnect'
       preLoaderRoute: typeof AppConnectorsReconnectRouteImport
-      parentRoute: typeof AppRoute
-    }
-    '/_app/members/': {
-      id: '/_app/members/'
-      path: '/members'
-      fullPath: '/members/'
-      preLoaderRoute: typeof AppMembersIndexRouteImport
-      parentRoute: typeof AppRoute
-    }
-    '/_app/members/roles': {
-      id: '/_app/members/roles'
-      path: '/members/roles'
-      fullPath: '/members/roles'
-      preLoaderRoute: typeof AppMembersRolesRouteImport
       parentRoute: typeof AppRoute
     }
     '/_app/memory/': {
@@ -658,12 +600,10 @@ interface AppRouteChildren {
   AppApprovalsIdRoute: typeof AppApprovalsIdRoute
   AppConnectorsNameRoute: typeof AppConnectorsNameRoute
   AppConnectorsReconnectRoute: typeof AppConnectorsReconnectRoute
-  AppMembersRolesRoute: typeof AppMembersRolesRoute
   AppMemorySlugRoute: typeof AppMemorySlugRoute
   AppSkillsSlugRoute: typeof AppSkillsSlugRoute
   AppApprovalsIndexRoute: typeof AppApprovalsIndexRoute
   AppConnectorsIndexRoute: typeof AppConnectorsIndexRoute
-  AppMembersIndexRoute: typeof AppMembersIndexRoute
   AppMemoryIndexRoute: typeof AppMemoryIndexRoute
   AppSkillsIndexRoute: typeof AppSkillsIndexRoute
 }
@@ -678,12 +618,10 @@ const AppRouteChildren: AppRouteChildren = {
   AppApprovalsIdRoute: AppApprovalsIdRoute,
   AppConnectorsNameRoute: AppConnectorsNameRoute,
   AppConnectorsReconnectRoute: AppConnectorsReconnectRoute,
-  AppMembersRolesRoute: AppMembersRolesRoute,
   AppMemorySlugRoute: AppMemorySlugRoute,
   AppSkillsSlugRoute: AppSkillsSlugRoute,
   AppApprovalsIndexRoute: AppApprovalsIndexRoute,
   AppConnectorsIndexRoute: AppConnectorsIndexRoute,
-  AppMembersIndexRoute: AppMembersIndexRoute,
   AppMemoryIndexRoute: AppMemoryIndexRoute,
   AppSkillsIndexRoute: AppSkillsIndexRoute,
 }
@@ -693,7 +631,6 @@ const AppRouteWithChildren = AppRoute._addFileChildren(AppRouteChildren)
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AppRoute: AppRouteWithChildren,
-  InviteRoute: InviteRoute,
   LoginRoute: LoginRoute,
   CliAuthorizeRoute: CliAuthorizeRoute,
   SourcesNameRoute: SourcesNameRoute,

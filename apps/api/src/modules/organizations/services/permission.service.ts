@@ -1,5 +1,4 @@
 import {
-  AGENT_GOVERNANCE_PERMISSIONS,
   BUILT_IN_ROLE_PERMISSIONS,
   DEFAULT_ROLE,
   fail,
@@ -10,7 +9,7 @@ import {
   TEAM_PERMISSIONS,
   type TeamPermission,
 } from "@runelay/shared";
-import { ROLE_FORBIDDEN_MESSAGE, UNRESTRICTED_ROLES } from "@/modules/organizations/constants/role.constants";
+import { ROLE_FORBIDDEN_MESSAGE } from "@/modules/organizations/constants/role.constants";
 import { findMemberAccessRow } from "@/modules/organizations/repositories/role.repository";
 import type { MemberAccess } from "@/modules/organizations/types/role.types";
 
@@ -51,14 +50,3 @@ export const ensurePermission = (
   if (access.error) return access;
   return access.data.permissions.includes(permission) ? access : fail("FORBIDDEN", message);
 };
-
-export const isUnrestricted = ({ role }: MemberAccess) =>
-  role !== null && (UNRESTRICTED_ROLES as readonly string[]).includes(role);
-
-export const coversPermissions = (access: MemberAccess, permissions: readonly TeamPermission[]) =>
-  access.role === "owner" ||
-  permissions.every(
-    (permission) =>
-      access.permissions.includes(permission) ||
-      (isUnrestricted(access) && !AGENT_GOVERNANCE_PERMISSIONS.includes(permission)),
-  );

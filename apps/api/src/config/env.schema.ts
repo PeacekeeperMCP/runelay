@@ -49,7 +49,6 @@ const baseEnvSchema = z.object({
   RUNELAY_TRUSTED_PROXY: trustedProxy,
   RUNELAY_DATA: z.string().default("./data"),
   ALLOW_SIGNUP: flag,
-  RUNELAY_REQUIRE_EMAIL_VERIFICATION: flag,
   RUNELAY_ENABLE_EXECUTE: flagOn,
   RUNELAY_ENABLE_STDIO: flag,
   RUNELAY_ALLOW_PRIVATE_URLS: flag,
