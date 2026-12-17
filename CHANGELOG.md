@@ -1,5 +1,14 @@
 # Changelog
 
+## v1.3.0
+
+### Teams move to runelay cloud
+
+- Teams are now part of runelay cloud only. The self-hosted edition no longer has the Team menu, the members and roles pages, invite links or the `/v1/organizations/members`, `/v1/organizations/invitations`, `/v1/organizations/roles` and `/v1/invitations` endpoints.
+- Signing up with an invite link is gone. To open sign-up to more people, set `ALLOW_SIGNUP`.
+- The `RUNELAY_REQUIRE_EMAIL_VERIFICATION` setting is removed, since it only applied to accepting invites.
+- Existing data is kept: people who already joined an organization keep their access and role, and private items stay private.
+
 ## v1.2.6
 
 ### Tool annotations
