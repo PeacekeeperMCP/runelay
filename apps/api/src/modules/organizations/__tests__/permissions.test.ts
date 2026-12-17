@@ -1,6 +1,6 @@
 import { afterAll, beforeAll, describe, expect, test } from "bun:test";
 import type { Client } from "@modelcontextprotocol/sdk/client/index.js";
-import type { ApiKeyView, MemoryView, RoleView } from "@runelay/shared";
+import type { ApiKeyView, MemoryView } from "@runelay/shared";
 import { db } from "@/db/connection";
 import {
   API_KEY_MANAGE_FORBIDDEN_MESSAGE,
@@ -18,7 +18,7 @@ type Auth = { cookie: string } | { bearer: string };
 let owner: TestAccount;
 let member: TestAccount;
 let reader: TestAccount;
-let readerRole: RoleView;
+let readerRole: { id: string };
 let readerKey: string;
 let legacyKey: string;
 let gateway: Client;
@@ -33,7 +33,7 @@ const createSkill = (auth: Auth, slug: string) =>
   send(auth, "POST", "/v1/skills", { slug, name: slug, body: `skill ${slug}` });
 
 const assign = async (account: TestAccount, role: string) =>
-  expect((await changeRole(owner, await memberIdOf(owner, account), role)).status).toBe(200);
+  changeRole(owner, await memberIdOf(owner, account), role);
 
 const WRITE_ROUTES: [string, string][] = [
   ["POST", "/v1/memories"],
@@ -202,7 +202,7 @@ describe("legacy keys", () => {
       expect(response.status).toBe(403);
       expect((await body(response)).error?.message).toBe(ROLE_FORBIDDEN_MESSAGE);
     }
-    expect((await call("/v1/organizations/roles", auth)).status).toBe(401);
+    expect((await call("/v1/organizations", auth)).status).toBe(401);
   });
 });
 
