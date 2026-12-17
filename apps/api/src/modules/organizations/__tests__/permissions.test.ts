@@ -32,8 +32,7 @@ const createMemory = (auth: Auth, slug: string) =>
 const createSkill = (auth: Auth, slug: string) =>
   send(auth, "POST", "/v1/skills", { slug, name: slug, body: `skill ${slug}` });
 
-const assign = async (account: TestAccount, role: string) =>
-  changeRole(owner, await memberIdOf(owner, account), role);
+const assign = async (account: TestAccount, role: string) => changeRole(owner, await memberIdOf(owner, account), role);
 
 const WRITE_ROUTES: [string, string][] = [
   ["POST", "/v1/memories"],

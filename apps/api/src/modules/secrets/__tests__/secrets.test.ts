@@ -233,7 +233,6 @@ describe("secrets are personal", () => {
     expect(readGrantedSecret(owner.organizationId, ownerKey.id, "staging-login").data?.value).toBe("owner-value");
     expect(readGrantedSecret(owner.organizationId, memberKey.id, "staging-login").data?.value).toBe("member-value");
   });
-
 });
 
 describe("secrets with an api key", () => {

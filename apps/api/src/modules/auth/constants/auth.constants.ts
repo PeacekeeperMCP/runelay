@@ -33,8 +33,6 @@ export const PUBLIC_AUTH_ROUTES = [
   /^\/error$/,
 ] as const;
 
-export const EMAIL_NOT_VERIFIED_MESSAGE = "Confirme seu e-mail antes de entrar num time.";
-
 export const SETUP_TOKEN_REQUIRED_MESSAGE =
   "Para criar a primeira conta, use o link de primeiro acesso que aparece no log do servidor ou no fim da instalação.";
 export const RATE_LIMIT_WINDOW_MS = 60_000;

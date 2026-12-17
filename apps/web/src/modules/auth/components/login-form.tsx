@@ -39,12 +39,7 @@ const isLocalPath = (path: string | undefined): path is string =>
 const SWITCH_LINK =
   "font-medium text-foreground underline-offset-4 outline-none transition-colors duration-200 hover:underline focus-visible:underline";
 
-export function LoginForm({
-  mode: requestedMode,
-  setupToken,
-  redirectTo,
-  needsSetup = false,
-}: LoginFormProps) {
+export function LoginForm({ mode: requestedMode, setupToken, redirectTo, needsSetup = false }: LoginFormProps) {
   const t = useT();
   const navigate = useNavigate();
   const router = useRouter();
