@@ -36,6 +36,7 @@ import { createServerGuard } from "./server-guard.js";
 import { isOAuthHandoff, isOpenLink, MAX_URL_LENGTH, parseServerUrl, readConnectLink, URL_ERRORS } from "./server-url.js";
 import electronUpdater from "electron-updater";
 import { canUpdateInPlace, createAutoUpdate, hasDeveloperId, updateText } from "./auto-update.js";
+import { installMacUpdate } from "./mac-install.js";
 import { createSkillSync, skillDirectories } from "./skills-sync.js";
 import { fetchExpectedHash, findUpdate, sha256File } from "./update.js";
 import { UPDATE_PUBLIC_KEY } from "./update-key.js";
@@ -2025,7 +2026,21 @@ const downloadInstaller = async ({ fileName, url }) => {
   return target;
 };
 
-const openInstaller = async (file) => {
+const installInPlace = async (file, version) => {
+  try {
+    await installMacUpdate({ dmg: file, bundle: macBundlePath(), version, trash: (path) => shell.trashItem(path) });
+  } catch (error) {
+    log(`atualização no lugar falhou: ${error instanceof Error ? error.message : String(error)}`);
+    return false;
+  }
+  rmSync(file, { force: true });
+  app.relaunch();
+  app.quit();
+  return true;
+};
+
+const openInstaller = async (file, version) => {
+  if (process.platform === "darwin" && app.isPackaged && (await installInPlace(file, version))) return;
   if (process.platform === "linux") {
     chmodSync(file, 0o755);
     shell.showItemInFolder(file);
@@ -2064,7 +2079,7 @@ const checkForUpdate = async (manual = false, note = "") => {
     const { response } = await messageBox({
       type: "info",
       message: text().available.message(update.version),
-      detail: `${note ? `${note} ` : ""}${text().available.detail(app.getVersion())}`,
+      detail: `${note ? `${note} ` : ""}${(process.platform === "darwin" ? text().available.detailMac : text().available.detail)(app.getVersion())}`,
       buttons: [text().available.download, text().available.notNow, text().available.skip],
       defaultId: 0,
       cancelId: 1,
@@ -2081,7 +2096,7 @@ const checkForUpdate = async (manual = false, note = "") => {
     }
     const file = await downloadInstaller(update);
     await verifyInstaller(file, expected.hash);
-    await openInstaller(file);
+    await openInstaller(file, update.version);
   } catch (error) {
     if (manual || downloading) dialog.showErrorBox(text().updateFailed, error instanceof Error ? error.message : String(error));
   } finally {
