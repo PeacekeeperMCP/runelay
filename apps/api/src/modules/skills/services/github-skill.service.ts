@@ -9,6 +9,7 @@ import {
   SKILL_DOCUMENT_LIMIT,
 } from "@runelay/shared";
 import { z } from "zod";
+import { env } from "@/config/env";
 import { installSkillDocument } from "@/modules/skills/services/skill.service";
 
 const ENTRY_FILE = "SKILL.md";
@@ -84,7 +85,10 @@ const download = async (url: string, limit: number, signal: AbortSignal) => {
   const response = await fetch(url, {
     redirect: "error",
     signal,
-    headers: { "user-agent": "runelay-skill-installer" },
+    headers: {
+      "user-agent": "runelay-skill-installer",
+      ...(env.GITHUB_TOKEN && { authorization: `Bearer ${env.GITHUB_TOKEN}` }),
+    },
   });
   if (!response.ok || !response.body) throw new Error(`GitHub returned HTTP ${response.status}.`);
   const reader = response.body.getReader();
