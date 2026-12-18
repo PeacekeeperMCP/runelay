@@ -117,6 +117,7 @@ export const NATIVE_TEXT = {
     available: {
       message: (version) => `runelay ${version} disponível`,
       detail: (current) => `Você está na ${current}. O instalador vai para a pasta Downloads e abre em seguida.`,
+      detailMac: (current) => `Você está na ${current}. O runelay baixa a versão nova, troca o app e reinicia sozinho.`,
       download: "Baixar e instalar",
       notNow: "Agora não",
       skip: "Pular esta versão",
@@ -257,6 +258,7 @@ export const NATIVE_TEXT = {
     available: {
       message: (version) => `runelay ${version} is available`,
       detail: (current) => `You're on ${current}. The installer goes to your Downloads folder and opens right after.`,
+      detailMac: (current) => `You're on ${current}. runelay downloads the new version, replaces the app and restarts on its own.`,
       download: "Download and install",
       notNow: "Not now",
       skip: "Skip this version",
@@ -399,6 +401,7 @@ export const NATIVE_TEXT = {
     available: {
       message: (version) => `runelay ${version} 已推出`,
       detail: (current) => `当前版本为 ${current}。安装程序将下载到“下载”文件夹，随后自动打开。`,
+      detailMac: (current) => `当前版本为 ${current}。runelay 将下载新版本、替换应用并自动重启。`,
       download: "下载并安装",
       notNow: "暂不",
       skip: "跳过此版本",

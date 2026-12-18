@@ -47,6 +47,7 @@
       "main.js",
       "update.js",
       "auto-update.js",
+      "mac-install.js",
       "update-key.js",
       "skills-sync.js",
       "agent-key.js",
