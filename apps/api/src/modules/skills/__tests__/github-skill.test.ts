@@ -1,6 +1,6 @@
 import { afterEach, beforeAll, expect, spyOn, test } from "bun:test";
-import { env } from "@/config/env";
 import type { GithubSkillCandidate, SkillView } from "@runelay/shared";
+import { env } from "@/config/env";
 import { consumeGithubQuota, resetGithubQuota } from "@/modules/skills/middlewares/github-rate-limit";
 import { body, call, createApiKey, signUp, type TestAccount } from "../../../../test/helpers";
 import { changeRole, createRole, joinTeam, memberIdOf } from "../../../../test/team-helpers";
