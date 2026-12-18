@@ -1,5 +1,13 @@
 # Changelog
 
+## v1.3.2
+
+### The Mac app updates itself
+
+- On macOS, runelay now installs updates on its own: it downloads the new version, checks it against the signed `SHA256SUMS`, replaces the app and restarts. Before, the Mac app sent you to the releases page and macOS blocked the downloaded app.
+- If the in-place update fails, the app opens the downloaded installer, as before.
+- Coming from v1.3.1 or earlier, update by hand one last time: `curl -fsSL https://runelay.com/mac | sh`.
+
 ## v1.3.1
 
 ### Installing skills from GitHub
