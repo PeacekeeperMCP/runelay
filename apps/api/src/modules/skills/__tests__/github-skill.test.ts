@@ -1,5 +1,6 @@
 import { afterEach, beforeAll, expect, spyOn, test } from "bun:test";
 import type { GithubSkillCandidate, SkillView } from "@runelay/shared";
+import { env } from "@/config/env";
 import { consumeGithubQuota, resetGithubQuota } from "@/modules/skills/middlewares/github-rate-limit";
 import { body, call, createApiKey, signUp, type TestAccount } from "../../../../test/helpers";
 import { changeRole, createRole, joinTeam, memberIdOf } from "../../../../test/team-helpers";
@@ -47,6 +48,7 @@ const fakeGithub = ({
   truncated = false,
   commitStatus = 200,
   skillDocument = "---\nname: Review changes\ndescription: Review a pull request.\n---\n\nRead the diff.",
+  authorizations = [] as (string | null)[],
 } = {}) => {
   const urls: string[] = [];
   const spy = spyOn(globalThis, "fetch").mockImplementation(
@@ -54,6 +56,7 @@ const fakeGithub = ({
       async (input: string | URL | Request, init?: RequestInit) => {
         const url = new URL(input instanceof Request ? input.url : input);
         urls.push(url.href);
+        authorizations.push(new Headers(init?.headers).get("authorization"));
         expect(init?.redirect).toBe("error");
         if (url.hostname === "api.github.com" && url.pathname.includes("/commits/")) {
           return Response.json({ sha: COMMIT, commit: { tree: { sha: TREE } } }, { status: commitStatus });
@@ -128,6 +131,19 @@ test("installs the selected skill and its text assets into the authenticated org
   expect(duplicate.status).toBe(409);
   const other = await signUp("Other Skills Owner");
   expect((await call("/v1/skills/review", { cookie: other.cookie })).status).toBe(404);
+});
+
+test("sends the configured GitHub token on every GitHub request", async () => {
+  const authorizations: (string | null)[] = [];
+  fakeGithub({ authorizations });
+  env.GITHUB_TOKEN = "github_pat_test";
+  try {
+    expect((await discover(REPOSITORY)).status).toBe(200);
+  } finally {
+    env.GITHUB_TOKEN = undefined;
+  }
+  expect(authorizations.length).toBeGreaterThan(0);
+  expect(authorizations.every((value) => value === "Bearer github_pat_test")).toBe(true);
 });
 
 test("installs a root skill without pulling other skill folders", async () => {

@@ -82,6 +82,7 @@ const baseEnvSchema = z.object({
   RUNELAY_GITHUB_CLIENT_ID: z.string().optional(),
   GITHUB_CLIENT_ID: z.string().optional(),
   GITHUB_CLIENT_SECRET: z.string().optional(),
+  GITHUB_TOKEN: z.string().optional(),
   WEB_DIST: z.string().default("../web/dist"),
   HOST: z.string().default("127.0.0.1"),
   PORT: z.coerce.number().int().default(4312),
