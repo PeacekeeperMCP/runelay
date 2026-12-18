@@ -1,5 +1,12 @@
 # Changelog
 
+## v1.3.1
+
+### Installing skills from GitHub
+
+- Skill installs from GitHub can authenticate with a `GITHUB_TOKEN`, so large repos no longer hit the anonymous rate limit. Set it in your environment (see `.env.example`).
+- Binary files in a skill repo are skipped instead of counting against the package limit, the limit went up to 5,000 files / 50 MB, and files download six at a time.
+
 ## v1.3.0
 
 ### Teams move to runelay cloud
