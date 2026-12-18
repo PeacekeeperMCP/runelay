@@ -16,10 +16,13 @@ const ENTRY_FILE = "SKILL.md";
 const GITHUB_API = "https://api.github.com/repos";
 const GITHUB_RAW = "https://raw.githubusercontent.com";
 const TREE_LIMIT = 8 * 1024 * 1024;
-const PACKAGE_LIMIT = 5 * 1024 * 1024;
+const PACKAGE_LIMIT = 50 * 1024 * 1024;
 const FILE_LIMIT = 500_000;
-const MAX_FILES = 200;
-const TIMEOUT_MS = 25_000;
+const MAX_FILES = 5_000;
+const TIMEOUT_MS = 120_000;
+const DOWNLOAD_CONCURRENCY = 6;
+const BINARY_FILE =
+  /\.(png|jpe?g|gif|webp|avif|ico|bmp|tiff?|heic|psd|woff2?|ttf|otf|eot|mp4|mov|webm|mkv|avi|mp3|wav|ogg|m4a|flac|pdf|zip|gz|tgz|tar|7z|rar|wasm|exe|dll|so|dylib)$/i;
 const SHA = /^[a-f0-9]{40}$/;
 const REPOSITORY_PART = /^[a-z0-9_.-]+$/i;
 const REF = /^[a-z0-9_./-]+$/i;
@@ -177,6 +180,7 @@ export const installGithubSkill = async (organizationId: string, source: string,
       relative.length <= 300 &&
       relative.split("/").every((part) => safeSegment(part) && !part.startsWith(".")) &&
       !UNSAFE_FILE_CHARACTERS.test(relative) &&
+      !BINARY_FILE.test(relative) &&
       (size ?? 0) <= FILE_LIMIT
     );
   });
@@ -191,11 +195,18 @@ export const installGithubSkill = async (organizationId: string, source: string,
     const content = new TextDecoder("utf-8", { fatal: true }).decode(entry);
     const files = [];
     let total = entry.byteLength;
-    for (const { path } of assets) {
-      const bytes = await read(path, Math.min(FILE_LIMIT, PACKAGE_LIMIT - total));
-      total += bytes.byteLength;
-      if (bytes.includes(0) || !isUtf8(bytes)) continue;
-      files.push({ path: path.slice(prefix.length), content: bytes.toString("utf8") });
+    for (let start = 0; start < assets.length; start += DOWNLOAD_CONCURRENCY) {
+      const downloads = await Promise.all(
+        assets
+          .slice(start, start + DOWNLOAD_CONCURRENCY)
+          .map(async ({ path }) => ({ path, bytes: await read(path, FILE_LIMIT) })),
+      );
+      for (const { path, bytes } of downloads) {
+        total += bytes.byteLength;
+        if (total > PACKAGE_LIMIT) throw new Error("The GitHub download exceeds the size limit.");
+        if (bytes.includes(0) || !isUtf8(bytes)) continue;
+        files.push({ path: path.slice(prefix.length), content: bytes.toString("utf8") });
+      }
     }
     return { content, files };
   }, "UPSTREAM_FAILED");

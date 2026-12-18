@@ -201,7 +201,7 @@ test("refuses oversized packages and downloads without writing a partial skill",
   fakeGithub({
     tree: [
       file(`${SKILL_PATH}/SKILL.md`),
-      ...Array.from({ length: 11 }, (_, index) => file(`${SKILL_PATH}/${index}.txt`, 500_000)),
+      ...Array.from({ length: 105 }, (_, index) => file(`${SKILL_PATH}/${index}.txt`, 500_000)),
     ],
   });
   expect((await install(REPOSITORY)).status).toBe(400);
