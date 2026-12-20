@@ -1,0 +1,26 @@
+{
+  "$schema": "../community.schema.json",
+  "id": "cyberstory-ai",
+  "name": "CyberStory AI",
+  "description": {
+    "en": "Browse and author interactive CyberStory fiction from your AI assistant.",
+    "pt-BR": "Explore e crie histórias interativas do CyberStory pelo seu assistente."
+  },
+  "url": "https://cyberstory.ai/mcp",
+  "auth": "oauth",
+  "tokenUrl": null,
+  "icon": "https://dbegwddniyr2b.cloudfront.net/peacekeeper/cyberstory-ai-logo.svg",
+  "category": "ai",
+  "homepage": "https://cyberstory.ai",
+  "repository": "https://github.com/PeacekeeperMCP/cyberstory-ai-mcp",
+  "tools": [
+    "search_stories",
+    "list_my_stories",
+    "list_my_adventures"
+  ],
+  "submittedBy": {
+    "name": "Eli Mapstead",
+    "github": "fmxexpress"
+  },
+  "addedAt": "2026-12-20"
+}
