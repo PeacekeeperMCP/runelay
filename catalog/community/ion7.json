@@ -15,11 +15,20 @@
   "repository": "https://github.com/PeacekeeperMCP/ion7-mcp",
   "tools": [
     "list_runtimes",
-    "list_my_projects"
+    "list_my_projects",
+    "get_my_project_summary",
+    "get_build_progress",
+    "get_preview",
+    "ask_project",
+    "create_project",
+    "send_message",
+    "answer_question",
+    "approve_plan",
+    "publish_project"
   ],
   "submittedBy": {
-    "name": "Eli Mapstead",
-    "github": "fmxexpress"
+    "name": "Peacekeeper Enterprises, LLC",
+    "github": "PeacekeeperMCP"
   },
   "addedAt": "2026-12-20"
 }
