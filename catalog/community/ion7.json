@@ -1,0 +1,25 @@
+{
+  "$schema": "../community.schema.json",
+  "id": "ion7",
+  "name": "ion7",
+  "description": {
+    "en": "Build, preview, and deploy full-stack Object Pascal and PHP web apps.",
+    "pt-BR": "Crie, visualize e publique apps web em Object Pascal e PHP com ion7."
+  },
+  "url": "https://ion7.com/mcp",
+  "auth": "oauth",
+  "tokenUrl": null,
+  "icon": "https://ion7.com/ion7-star.svg",
+  "category": "dev",
+  "homepage": "https://ion7.com",
+  "repository": "https://github.com/PeacekeeperMCP/ion7-mcp",
+  "tools": [
+    "list_runtimes",
+    "list_my_projects"
+  ],
+  "submittedBy": {
+    "name": "Eli Mapstead",
+    "github": "fmxexpress"
+  },
+  "addedAt": "2026-12-20"
+}
