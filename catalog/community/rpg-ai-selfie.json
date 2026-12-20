@@ -17,11 +17,14 @@
     "list_character_options",
     "list_selfie_pools",
     "list_orders",
-    "list_recent_jobs"
+    "list_recent_jobs",
+    "create_selfie_pool",
+    "add_selfie_to_pool",
+    "generate_portrait"
   ],
   "submittedBy": {
-    "name": "Eli Mapstead",
-    "github": "fmxexpress"
+    "name": "Peacekeeper Enterprises, LLC",
+    "github": "PeacekeeperMCP"
   },
   "addedAt": "2026-12-20"
 }
