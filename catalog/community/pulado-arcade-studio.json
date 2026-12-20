@@ -1,0 +1,27 @@
+{
+  "$schema": "../community.schema.json",
+  "id": "pulado-arcade-studio",
+  "name": "Pulado Arcade Studio",
+  "description": {
+    "en": "Design, customize, and publish HTML5 browser arcade games with Pulado.",
+    "pt-BR": "Crie, personalize e publique jogos arcade HTML5 no navegador com Pulado."
+  },
+  "url": "https://www.pulado.com/mcp",
+  "auth": "oauth",
+  "tokenUrl": null,
+  "icon": "https://dbegwddniyr2b.cloudfront.net/peacekeeper/pulado-logo.svg",
+  "category": "ai",
+  "homepage": "https://www.pulado.com",
+  "repository": "https://github.com/PeacekeeperMCP/pulado-arcade-studio-mcp",
+  "tools": [
+    "list_games",
+    "get_game",
+    "describe_game",
+    "describe_mods"
+  ],
+  "submittedBy": {
+    "name": "Eli Mapstead",
+    "github": "fmxexpress"
+  },
+  "addedAt": "2026-12-20"
+}
