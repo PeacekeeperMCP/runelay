@@ -1,0 +1,27 @@
+{
+  "$schema": "../community.schema.json",
+  "id": "rpg-ai-selfie",
+  "name": "RPG AI Selfie",
+  "description": {
+    "en": "Create face-locked fantasy RPG portraits from selfies directly in chat.",
+    "pt-BR": "Crie retratos de RPG de fantasia a partir de selfies diretamente no chat."
+  },
+  "url": "https://rpgaiselfie.com/mcp",
+  "auth": "oauth",
+  "tokenUrl": null,
+  "icon": "https://rpgaiselfie.com/logo.png",
+  "category": "design",
+  "homepage": "https://rpgaiselfie.com",
+  "repository": "https://github.com/PeacekeeperMCP/rpg-ai-selfie-mcp",
+  "tools": [
+    "list_character_options",
+    "list_selfie_pools",
+    "list_orders",
+    "list_recent_jobs"
+  ],
+  "submittedBy": {
+    "name": "Eli Mapstead",
+    "github": "fmxexpress"
+  },
+  "addedAt": "2026-12-20"
+}
