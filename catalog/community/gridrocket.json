@@ -14,8 +14,19 @@
   "homepage": "https://gridrocket.dev",
   "repository": "https://github.com/PeacekeeperMCP/gridrocket-mcp",
   "tools": [
+    "list_my_servers",
     "list_plans",
-    "list_my_servers"
+    "list_test_options",
+    "start_server_test",
+    "get_server_test",
+    "list_server_tests",
+    "destroy_test_machine",
+    "destroy_all_test_machines",
+    "get_server",
+    "relaunch_server",
+    "reboot_server",
+    "destroy_server_machine",
+    "call_agent"
   ],
   "submittedBy": {
     "name": "Peacekeeper Enterprises, LLC",
