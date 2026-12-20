@@ -15,11 +15,15 @@
   "repository": "https://github.com/PeacekeeperMCP/gridrocket-relay-mcp",
   "tools": [
     "list_relays",
-    "compiler_info"
+    "compiler_info",
+    "get_job",
+    "create_upload",
+    "compile",
+    "cancel_job"
   ],
   "submittedBy": {
-    "name": "Eli Mapstead",
-    "github": "fmxexpress"
+    "name": "Peacekeeper Enterprises, LLC",
+    "github": "PeacekeeperMCP"
   },
   "addedAt": "2026-12-20"
 }
