@@ -1,0 +1,26 @@
+{
+  "$schema": "../community.schema.json",
+  "id": "tunesizzle",
+  "name": "TuneSizzle",
+  "description": {
+    "en": "Turn text prompts into AI-produced songs and music videos with TuneSizzle.",
+    "pt-BR": "Transforme textos em músicas e videoclipes produzidos por IA no TuneSizzle."
+  },
+  "url": "https://tunesizzle.com/mcp",
+  "auth": "oauth",
+  "tokenUrl": null,
+  "icon": "https://dbegwddniyr2b.cloudfront.net/peacekeeper/tunesizzle-logo.svg",
+  "category": "ai",
+  "homepage": "https://tunesizzle.com",
+  "repository": "https://github.com/PeacekeeperMCP/tunesizzle-mcp",
+  "tools": [
+    "search_public_songs",
+    "get_song",
+    "list_my_songs"
+  ],
+  "submittedBy": {
+    "name": "Eli Mapstead",
+    "github": "fmxexpress"
+  },
+  "addedAt": "2026-12-20"
+}
