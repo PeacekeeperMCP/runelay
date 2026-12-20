@@ -16,11 +16,16 @@
   "tools": [
     "search_stories",
     "list_my_stories",
-    "list_my_adventures"
+    "list_my_adventures",
+    "get_story_draft",
+    "create_story_draft",
+    "revise_story_draft",
+    "set_story_image_style",
+    "submit_story_for_review"
   ],
   "submittedBy": {
-    "name": "Eli Mapstead",
-    "github": "fmxexpress"
+    "name": "Peacekeeper Enterprises, LLC",
+    "github": "PeacekeeperMCP"
   },
   "addedAt": "2026-12-20"
 }
