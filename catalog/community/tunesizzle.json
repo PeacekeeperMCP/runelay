@@ -16,11 +16,13 @@
   "tools": [
     "search_public_songs",
     "get_song",
-    "list_my_songs"
+    "list_my_songs",
+    "generate_song",
+    "generate_music_video"
   ],
   "submittedBy": {
-    "name": "Eli Mapstead",
-    "github": "fmxexpress"
+    "name": "Peacekeeper Enterprises, LLC",
+    "github": "PeacekeeperMCP"
   },
   "addedAt": "2026-12-20"
 }
