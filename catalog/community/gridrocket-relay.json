@@ -1,0 +1,25 @@
+{
+  "$schema": "../community.schema.json",
+  "id": "gridrocket-relay",
+  "name": "GridRocket Relay",
+  "description": {
+    "en": "Connect AI assistants to local Windows Delphi or Free Pascal compilers.",
+    "pt-BR": "Conecte assistentes de IA a compiladores locais Delphi ou Free Pascal."
+  },
+  "url": "https://gridrocket.dev/mcp/relay",
+  "auth": "oauth",
+  "tokenUrl": null,
+  "icon": "https://gridrocket.dev/assets/gridrocket-logo-BNoqimsq.png",
+  "category": "dev",
+  "homepage": "https://gridrocket.dev/relay",
+  "repository": "https://github.com/PeacekeeperMCP/gridrocket-relay-mcp",
+  "tools": [
+    "list_relays",
+    "compiler_info"
+  ],
+  "submittedBy": {
+    "name": "Eli Mapstead",
+    "github": "fmxexpress"
+  },
+  "addedAt": "2026-12-20"
+}
