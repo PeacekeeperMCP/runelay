@@ -17,11 +17,15 @@
     "list_games",
     "get_game",
     "describe_game",
-    "describe_mods"
+    "describe_mods",
+    "describe_scene",
+    "describe_mechanics",
+    "get_chat",
+    "create_game"
   ],
   "submittedBy": {
-    "name": "Eli Mapstead",
-    "github": "fmxexpress"
+    "name": "Peacekeeper Enterprises, LLC",
+    "github": "PeacekeeperMCP"
   },
   "addedAt": "2026-12-20"
 }
