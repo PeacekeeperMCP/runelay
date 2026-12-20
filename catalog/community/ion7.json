@@ -14,17 +14,20 @@
   "homepage": "https://ion7.com",
   "repository": "https://github.com/PeacekeeperMCP/ion7-mcp",
   "tools": [
-    "list_runtimes",
     "list_my_projects",
     "get_my_project_summary",
-    "get_build_progress",
-    "get_preview",
-    "ask_project",
+    "list_runtimes",
     "create_project",
     "send_message",
+    "get_build_progress",
     "answer_question",
     "approve_plan",
-    "publish_project"
+    "get_preview",
+    "publish_project",
+    "stop_build",
+    "get_turn_report",
+    "duplicate_project",
+    "ask_project"
   ],
   "submittedBy": {
     "name": "Peacekeeper Enterprises, LLC",
