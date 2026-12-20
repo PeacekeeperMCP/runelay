@@ -14,13 +14,15 @@
   "homepage": "https://rpgaiselfie.com",
   "repository": "https://github.com/PeacekeeperMCP/rpg-ai-selfie-mcp",
   "tools": [
-    "list_character_options",
     "list_selfie_pools",
-    "list_orders",
-    "list_recent_jobs",
     "create_selfie_pool",
     "add_selfie_to_pool",
-    "generate_portrait"
+    "list_character_options",
+    "generate_portrait",
+    "get_order",
+    "list_orders",
+    "list_recent_jobs",
+    "get_gold_balance"
   ],
   "submittedBy": {
     "name": "Peacekeeper Enterprises, LLC",
