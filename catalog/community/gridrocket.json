@@ -1,0 +1,25 @@
+{
+  "$schema": "../community.schema.json",
+  "id": "gridrocket",
+  "name": "GridRocket",
+  "description": {
+    "en": "Provision and manage cloud AI agent servers across regions via GridRocket.",
+    "pt-BR": "Provisione e gerencie servidores de agentes de IA na nuvem com GridRocket."
+  },
+  "url": "https://gridrocket.dev/mcp",
+  "auth": "oauth",
+  "tokenUrl": null,
+  "icon": "https://gridrocket.dev/assets/gridrocket-logo-BNoqimsq.png",
+  "category": "dev",
+  "homepage": "https://gridrocket.dev",
+  "repository": "https://github.com/PeacekeeperMCP/gridrocket-mcp",
+  "tools": [
+    "list_plans",
+    "list_my_servers"
+  ],
+  "submittedBy": {
+    "name": "Eli Mapstead",
+    "github": "fmxexpress"
+  },
+  "addedAt": "2026-12-20"
+}
